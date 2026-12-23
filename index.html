@@ -5,20 +5,15 @@
 <body><main class="wrap">
 <header><h1>储能日报</h1>
 <p class="sub">电网侧 / 独立储能 · 中东与海外项目 · EMS / PPC / SCADA · 标准与政策</p>
-<p class="meta">每天更新一页，每条信息附来源链接；媒体报道与官方确认分开标注。选择日期查看往期。</p></header>
+<p class="meta">每天更新一页，每条信息附来源链接；媒体报道与官方确认分开标注。从下面列表选择往期查看。</p></header>
 
-<section class="card controls" aria-label="选择日期">
-  <label>按日期查看
-    <input type="date" id="datePick">
-  </label>
-  <button type="button" id="goDate">查看这天</button>
+<section class="card controls" aria-label="筛选往期">
   <label>按月份
     <select id="monthPick"><option value="">全部月份</option></select>
   </label>
   <label class="grow">搜索
     <input type="search" id="kw" placeholder="关键词，如：中东、招标、PPC">
   </label>
-  <p class="meta" id="hint" role="status"></p>
 </section>
 
 <div id="list"></div>
@@ -35,17 +30,15 @@ const ENTRIES = [
    summary:"阿曼首座抽水蓄能授标、斯里兰卡 100MW/100MWh 授标、美国新泽西 810MW 激励、新疆哈巴河构网型储能竞配、宁夏吴忠 300MW/1200MWh 招标、河南民权火电调频 EPC 招标。",
    tags:["中东","海外","国内","招标授标"]}
 ];
-const list=document.getElementById('list'),hint=document.getElementById('hint'),
-monthPick=document.getElementById('monthPick'),kw=document.getElementById('kw'),
-datePick=document.getElementById('datePick');
+const list=document.getElementById('list'),
+monthPick=document.getElementById('monthPick'),kw=document.getElementById('kw');
 const months=[...new Set(ENTRIES.map(e=>e.date.slice(0,7)))];
 months.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m.replace('-',' 年 ')+' 月';monthPick.appendChild(o);});
-if(ENTRIES.length){datePick.min=ENTRIES[ENTRIES.length-1].date;datePick.max=ENTRIES[0].date;}
 const weekday=d=>['周日','周一','周二','周三','周四','周五','周六'][new Date(d+'T12:00:00').getDay()];
 function render(){
   const m=monthPick.value,q=kw.value.trim();
   const rows=ENTRIES.filter(e=>(!m||e.date.startsWith(m))&&(!q||(e.date+e.summary+e.tags.join(' ')).includes(q)));
-  if(!rows.length){list.innerHTML='<section class="card"><p>没有符合条件的日报，换个日期或关键词试试。</p></section>';return;}
+  if(!rows.length){list.innerHTML='<section class="card"><p>没有符合条件的日报，换个月份或关键词试试。</p></section>';return;}
   let html='',cur='';
   rows.forEach((e,i)=>{
     const mon=e.date.slice(0,7);
@@ -56,12 +49,6 @@ function render(){
   });
   list.innerHTML=html;
 }
-document.getElementById('goDate').addEventListener('click',()=>{
-  const d=datePick.value;
-  if(!d){hint.textContent='先选择一个日期。';return;}
-  if(ENTRIES.some(e=>e.date===d)){location.href=d+'.html';}
-  else{hint.textContent=d+' 没有日报（站点从 '+ENTRIES[ENTRIES.length-1].date+' 开始更新），可以从下面列表里选最近的一天。';}
-});
 monthPick.addEventListener('change',render);
 kw.addEventListener('input',render);
 render();
