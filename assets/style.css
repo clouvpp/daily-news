@@ -6,8 +6,5 @@
 .meta{color:var(--muted);font-size:13px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--accent);margin-right:6px}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}ul.archive{list-style:none;padding:0}ul.archive li{padding:10px 0;border-bottom:1px solid var(--line)}
 footer{color:var(--muted);font-size:13px;margin-top:28px}
-.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.controls label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-.controls .grow{flex:1;min-width:180px}.controls input,.controls select,.controls button{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
-.controls button{background:var(--accent);border-color:var(--accent);color:#fff;cursor:pointer}.controls #hint{flex-basis:100%;margin:0}
 .month{font-size:17px;margin:26px 0 4px;color:var(--muted)}
 .entry{transition:border-color .15s}.entry:hover{border-color:var(--accent)}.entry p{margin:6px 0}

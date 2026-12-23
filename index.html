@@ -7,15 +7,6 @@
 <p class="sub">电网侧 / 独立储能 · 中东与海外项目 · EMS / PPC / SCADA · 标准与政策</p>
 <p class="meta">每天更新一页，每条信息附来源链接；媒体报道与官方确认分开标注。从下面列表选择往期查看。</p></header>
 
-<section class="card controls" aria-label="筛选往期">
-  <label>按月份
-    <select id="monthPick"><option value="">全部月份</option></select>
-  </label>
-  <label class="grow">搜索
-    <input type="search" id="kw" placeholder="关键词，如：中东、招标、PPC">
-  </label>
-</section>
-
 <div id="list"></div>
 <noscript><section class="card"><h2>往期</h2><ul class="archive">
 <li><a href="2026-12-23.html">2026-12-23 储能日报</a></li>
@@ -30,27 +21,15 @@ const ENTRIES = [
    summary:"阿曼首座抽水蓄能授标、斯里兰卡 100MW/100MWh 授标、美国新泽西 810MW 激励、新疆哈巴河构网型储能竞配、宁夏吴忠 300MW/1200MWh 招标、河南民权火电调频 EPC 招标。",
    tags:["中东","海外","国内","招标授标"]}
 ];
-const list=document.getElementById('list'),
-monthPick=document.getElementById('monthPick'),kw=document.getElementById('kw');
-const months=[...new Set(ENTRIES.map(e=>e.date.slice(0,7)))];
-months.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m.replace('-',' 年 ')+' 月';monthPick.appendChild(o);});
 const weekday=d=>['周日','周一','周二','周三','周四','周五','周六'][new Date(d+'T12:00:00').getDay()];
-function render(){
-  const m=monthPick.value,q=kw.value.trim();
-  const rows=ENTRIES.filter(e=>(!m||e.date.startsWith(m))&&(!q||(e.date+e.summary+e.tags.join(' ')).includes(q)));
-  if(!rows.length){list.innerHTML='<section class="card"><p>没有符合条件的日报，换个月份或关键词试试。</p></section>';return;}
-  let html='',cur='';
-  rows.forEach((e,i)=>{
-    const mon=e.date.slice(0,7);
-    if(mon!==cur){cur=mon;html+='<h2 class="month">'+mon.replace('-',' 年 ')+' 月</h2>';}
-    html+='<article class="card entry"><p class="meta">'+e.date+' '+weekday(e.date)+(i===0&&!m&&!q?' · 最新一期':'')+' · '+e.count+' 条</p>'
-      +'<h2><a href="'+e.date+'.html">'+e.date+' 储能日报</a></h2><p>'+e.summary+'</p>'
-      +'<p>'+e.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</p></article>';
-  });
-  list.innerHTML=html;
-}
-monthPick.addEventListener('change',render);
-kw.addEventListener('input',render);
-render();
+let html='',cur='';
+ENTRIES.forEach((e,i)=>{
+  const mon=e.date.slice(0,7);
+  if(mon!==cur){cur=mon;html+='<h2 class="month">'+mon.replace('-',' 年 ')+' 月</h2>';}
+  html+='<article class="card entry"><p class="meta">'+e.date+' '+weekday(e.date)+(i===0?' · 最新一期':'')+' · '+e.count+' 条</p>'
+    +'<h2><a href="'+e.date+'.html">'+e.date+' 储能日报</a></h2><p>'+e.summary+'</p>'
+    +'<p>'+e.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</p></article>';
+});
+document.getElementById('list').innerHTML=html;
 </script>
 </body></html>
