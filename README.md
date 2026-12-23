@@ -3,7 +3,7 @@
 公开站点，自定义域名 `x.177.im`。
 
 ## 结构
-- `index.html` 首页（最新一期 + 归档）
+- `index.html` 首页（按日期/月份/关键词选择往期，数据在页面内 `ENTRIES` 数组）
 - `YYYY-MM-DD.html` 每日一页
 - `assets/style.css` 样式
 - `CNAME` 内容为 `x.177.im`
@@ -19,5 +19,5 @@
    - 注意：`x.177.im` 现在 CNAME 指向 `cname.xlog.app.`，改过去后原 xLog 站点就不再通过这个域名访问。
 
 ## 每日更新
-每天生成新的 `YYYY-MM-DD.html`，同时更新 `index.html` 的最新一期与归档列表，推送到 `main`。
+每天生成新的 `YYYY-MM-DD.html`，同时在 `index.html` 的 `ENTRIES` 数组最前面加一条（date、count 条数、summary 一句话概括当天各条、tags 标签），首页会自动按月份分组并支持按日期/月份/关键词选择，推送到 `main`。不要改回旧的最新一期+归档模板。
 内容范围：国内电网侧/独立储能招标与授标、中东与海外大项目、EMS/PPC/SCADA、标准与政策；每条带来源链接和日期，区分媒体报道与官方确认。
