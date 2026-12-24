@@ -70,7 +70,9 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"
 .ppreview .pellipsis{display:block;color:var(--poetry-b);letter-spacing:.5em;text-indent:.5em;line-height:1.4}
 .pnote{position:relative;color:var(--muted);font-size:13px;line-height:1.85;max-width:600px;margin:18px auto 0;padding-top:13px;border-top:1px solid rgba(242,166,90,.25)}
 .pnote b{color:#fdf3e3;background:rgba(192,57,43,.88);border-radius:4px;padding:0 7px 1px;font-size:12px;letter-spacing:.3em;text-indent:.3em;margin-right:8px;font-weight:700}
-.pcard .daylink{position:relative;z-index:2;color:var(--theme-b);font-size:12px;text-decoration:none;margin-left:10px}.daylink:hover{text-decoration:underline}
+.daylink{position:absolute;left:18px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:4px;color:var(--theme-b);font-size:12px;font-weight:600;letter-spacing:.04em;text-decoration:none;padding:4px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);backdrop-filter:blur(6px);transition:all .25s}
+.daylink:hover{color:#0b1017;background:linear-gradient(90deg,var(--theme),var(--theme-b));border-color:transparent;box-shadow:0 4px 18px -4px var(--theme);transform:translateY(-1px)}
+.qcard,.pcard{padding-bottom:46px}
 .pcard .qhint{right:22px;bottom:16px}
 .pcard:hover .qhint,.pcard:focus-visible .qhint{opacity:1;color:var(--poetry-b)}
 .pcard:focus-visible{outline:2px solid var(--poetry);outline-offset:3px}
