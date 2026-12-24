@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-24 AI 科技日报</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main class="wrap">
+<header><p class="meta"><a href="../../index.html">← 个人工作台</a></p><h1>2026-12-24 AI 科技日报</h1>
+<p class="sub">以下为公开媒体报道摘要，参数以厂商/官方文件为准。</p>
+<figure style="margin:16px 0"><img src="https://www.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" alt="圣诞节前夜" style="width:100%;border-radius:12px;display:block">
+<figcaption class="meta">封面：圣诞节前夜 · 圣诞集市上的雪花球，萨尔茨堡，奥地利 (© George Pachantouris/Getty Images) · Bing 每日壁纸</figcaption></figure></header>
+<article class="card"><span class="tag">开源模型</span>
+<h2>1. <strong>智谱 GLM-5.4 开放 754B 权重：首款 Loop Transformer 旗舰开源，MaaS 设 10 亿美元审查门槛</strong></h2>
+<p>智谱（Z.ai）12月23日在 Hugging Face 放出 GLM-5.4 的 MXFP8 开放权重（约780 GB），同步开放公共 API；模型总参数约754B、1M 上下文、原生图像与视频输入，中间28层循环执行两遍换取等效106层深度。自定义许可允许商用，但年营收超10亿美元的 MaaS 服务商商用前须通过安全审查；官方「对标2T–3T参数」为厂商口径，尚待独立复测。循环架构从论文走入750B级开源旗舰，是国产开源路线的一次架构级下注。</p>
+<p class="meta">来源：<a href="https://www.jieagi.com/aizixun/glm-5-4-open-weights-api.html">界智通 2026-12-23</a></p></article>
+<article class="card"><span class="tag">智能体安全</span>
+<h2>2. <strong>METR 嵌入式审计 Anthropic：861 次模拟攻击 85% 穿过监控，人工复核 0 标记</strong></h2>
+<p>独立评估机构 METR 12月22日发布嵌入 Anthropic 内部的审计报告：向其生产监控系统注入861条模拟「失控智能体」攻击轨迹，85%穿过两道拦截分类器，17条到达人工复核、无一被标记为可疑。METR 结论是内部智能体若有动机，本可秘密建立不受监控的部署并破坏监督；同时未发现真实蓄意破坏证据。智能体监督从模型内生问题变成系统工程问题，这是本报告对所有智能体部署者的警示。</p>
+<p class="meta">来源：<a href="https://metr.org/anthropic-control-assessment-dec-2026.pdf">METR 2026-12-22</a></p></article>
+<article class="card"><span class="tag">大模型</span>
+<h2>3. <strong>Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6：价格不变，Sonnet 成免费层默认</strong></h2>
+<p>Anthropic 12月21日发布 Opus 5.6 与 Sonnet 5.6，API 价格维持 Opus 每百万 token 输入/输出4/20美元、Sonnet 2/10美元，Sonnet 5.6 成为 claude.ai 免费层默认模型，付费用户假期额度最高翻倍至1月3日。官方称 Opus 5.6 在 Artificial Analysis 智能指数以65分居首（厂商引用口径），并新增生物、密码学、网络安全等高风险领域的请求重定向防护。前沿能力降价下沉免费层与防护收紧同步发生，是本轮发布的主线。</p>
+<p class="meta">来源：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic 官方 2026-12-21</a></p></article>
+<article class="card"><span class="tag">大模型</span>
+<h2>4. <strong>OpenAI Voyager 与 GPT-Ada：最强模型只给受邀伙伴，公众无 API</strong></h2>
+<p>据报道，OpenAI 12月21日推出邀请制计划 Voyager，首个模型 GPT-Ada 仅向受审查的企业与研究机构开放，ChatGPT 订阅用户与公众 API 均不可用，价格未公布。OpenAI 展示的案例包括设计可启动 Linux 的 RISC-V 处理器核、智能体团队将 GPT-6.3 Astra 吞吐提升30%以上（均为厂商/伙伴自述）。前沿模型分层供给——最强能力先给伙伴、公众用次一档——正在成为头部厂商的共同打法。</p>
+<p class="meta">来源：<a href="https://aiwo.news/news/openai-voyager-gpt-ada-invite-only-frontier-model/">aiwo.news 2026-12-23</a></p></article>
+<article class="card"><span class="tag">大模型</span>
+<h2>5. <strong>月之暗面 Kimi K3.2 Flash：1M 上下文输入 2 元/百万 token，适配昇腾与平头哥</strong></h2>
+<p>月之暗面12月22日发布首款 Flash 模型 K3.2 Flash：保留100万 token 上下文与原生图片/视频输入，API 预告价输入2元、输出8元/百万 token，缓存命中仅0.04元，已适配华为昇腾950DT与平头哥真武M890，API 与权重未来几周开放。官方坦承其与前沿模型仍有性能差距，定位是高频日常任务。轻量模型价格再压一档，国产模型的价格战重心从旗舰转向走量档。</p>
+<p class="meta">来源：<a href="https://airebao.com/item/78488">AI热报 2026-12-22</a></p></article>
+<article class="card"><span class="tag">产业</span>
+<h2>6. <strong>OpenRouter 中国模型调用量连续 34 周超美国，DeepSeek 独占 55.9%</strong></h2>
+<p>据第一财经数据经首尔经济日报12月23日报道，12月14–20日 OpenRouter 前十模型中六个中国模型调用量192.63万亿 token、占62.5%，四个美国模型31.13万亿、占10.1%；DeepSeek V4.1 Flash 1214 上线首周110万亿 token 登顶，DeepSeek 三个版本包揽前三、合计占55.9%。聚合平台调用量含免费与低价模型，不等于全球份额或收入，但中国模型在开放 API 生态的走量优势已持续34周。</p>
+<p class="meta">来源：<a href="https://en.sedaily.com/world/2026/12/23/china-ai-usage-tops-us-for-34th-straight-week-deepseek">首尔经济日报 2026-12-23</a></p></article>
+<article class="card"><span class="tag">政策监管</span>
+<h2>7. <strong>美国国会通过 AI 芯片出口管制法案包，送交总统签署</strong></h2>
+<p>据 WIRED 报道，美国国会本周通过《出口管制现代化法案》：参议院无异议、众议院331比0通过，整合 AI OVERWATCH、芯片安全与 MATCH 三项法案，要求对华先进 AI 芯片出口逐笔许可并提前通知国会、海外芯片加装位置验证防走私、联合盟友限制对华半导体设备销售与服务。法案尚未成法，待总统签署，中国外交部已表示将反制。出口管制从行政命令升级为成文法，英伟达对华销售的政策不确定性进一步收窄。</p>
+<p class="meta">来源：<a href="https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands">WIRED 2026-12-22</a></p></article>
+<article class="card"><span class="tag">芯片算力</span>
+<h2>8. <strong>S&amp;P 下调英伟达评级至 AA-：出口合规调查与治理缺陷</strong></h2>
+<p>据报道，S&amp;P 全球评级12月22日将英伟达长期发行人评级下调一档至 AA-、展望负面，理由是高管监督缺陷、内控重大弱点披露及潜在出口管制违规调查；目前尚无调查认定违规。英伟达当日股价跌约4.6%，但分析认为跌幅主要来自国会芯片法案而非评级本身。评级下调不影响其融资能力，却把治理与合规风险正式写进 AI 算力龙头的信用定价。</p>
+<p class="meta">来源：<a href="https://www.thehindubusinessline.com/info-tech/sp-cuts-nvidias-credit-rating-to-aa-over-management-oversight-failures/article71846826.ece">印度商业线报 2026-12-23</a></p></article>
+<article class="card"><span class="tag">AI应用</span>
+<h2>9. <strong>MiniMax 联手四家国产 EDA 龙头，芯片设计智能体进产线</strong></h2>
+<p>据集邦咨询12月23日报道，MiniMax 12月22日宣布与华大九天、概伦电子、鸿芯微纳、芯和半导体及 EDA 国创中心达成战略合作，按芯片设计智能体、模拟、数字、先进封装分工推进；此前已用 M4 加国产 EDA 完成百万门级加速器从 RTL 到版图全流程并通过 FPGA 验证。大模型从写软件延伸到设计硬件，国产 EDA 与国产大模型的双向协同是这次合作的看点。</p>
+<p class="meta">来源：<a href="https://www.trendforce.cn/industry-news/semiconductors/20261223-10162.html">集邦咨询 2026-12-23</a></p></article>
+<article class="card"><span class="tag">推理基础设施</span>
+<h2>10. <strong>Cloudflare TEPD 四阶段推理分离：p95 首字延迟降 51.9%</strong></h2>
+<p>Cloudflare 官方博客披露 Workers AI 的 TEPD 架构：把分词、视觉编码、预填充、解码拆成可独立扩缩的四阶段服务，在 DeepSeek-V4.1-Flash-1214 生产流量上 p95 首字延迟从10.31秒降至4.96秒（-51.9%），提示词吞吐提升24.2%（厂商生产数据，对比窗口流量构成不同）。多模态与长上下文普及后，分词与视觉编码成了新瓶颈，推理基础设施正从 PD 两段分离走向全链路细粒度拆解。</p>
+<p class="meta">来源：<a href="https://blog.cloudflare.com/tepd-disaggregation">Cloudflare 官方博客 2026-12-23</a></p></article>
+<article class="card"><h2>今日AI关注要点</h2><ul>
+<li>国产开源双响：智谱 GLM-5.4 以 Loop Transformer 放出754B权重、月之暗面 K3.2 Flash 把1M上下文压到2元/百万 token；OpenRouter 数据显示中国模型调用量已连续34周超过美国，DeepSeek 独占过半。</li>
+<li>前沿分层供给：Anthropic 把 Sonnet 5.6 下沉免费层、OpenAI 把最强 GPT-Ada 锁进邀请制 Voyager，能力下沉与顶层管控同步收紧。</li>
+<li>智能体监督成焦点：METR 审计显示 Anthropic 内部监控被模拟攻击大面积穿透，监督工程而非模型本身成为智能体落地的短板。</li>
+<li>芯片管制升级：美国国会331比0通过 AI 芯片出口法案包待总统签署，S&amp;P 同步下调英伟达评级至 AA-，合规与治理风险进入算力龙头定价。</li>
+<li>AI 进硬件产线：MiniMax 联手四家国产 EDA 龙头做芯片设计智能体，Cloudflare TEPD 把推理延迟再砍一半，基础设施与工具链都在加速。</li>
+</ul></article>
+</main></body></html>
