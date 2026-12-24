@@ -4687,7 +4687,7 @@ function makeQuotePager(entries,listId){
       if(mon!==cur){cur=mon;html+='<h2 class="month">'+mon.replace('-',' 年 ')+' 月</h2>';}
       html+='<article class="card qcard" style="transition-delay:'+Math.min(j,8)*45+'ms"><div class="qmark" aria-hidden="true">&ldquo;</div>'
         +'<p class="meta">'+e.date+' '+weekday(e.date)+(i===0?'<span class="badge">今日名言</span>':'')+'</p>'
-        +'<p class="qzh">'+esc(e.zh)+'</p><p class="qen">'+esc(e.en)+'</p>'
+        +'<p class="qen">'+esc(e.en)+'</p><p class="qzh">'+esc(e.zh)+'</p>'
         +'<p class="qauthor">—— '+esc(e.author)+(e.author_en?' <span>'+esc(e.author_en)+'</span>':'')+'</p>'
         +(e.note?'<p class="qnote">'+esc(e.note)+'</p>':'')+'</article>';
     });
