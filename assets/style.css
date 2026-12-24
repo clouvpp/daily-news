@@ -1,6 +1,8 @@
 /* 日页面样式：与工作台首页同风格（极光背景/玻璃拟态/双主题色） */
 :root{color-scheme:dark;--bg:#070b12;--glass:rgba(20,28,42,.55);--line:rgba(130,160,200,.18);--text:#eaf1fb;--muted:#93a4ba;--accent:#2dd4a7;--accent-b:#57e6c3;--ai:#6a8cff;--ai-b:#b06aff;--theme:var(--accent);--theme-b:var(--accent-b);--radius:18px}
 body.ai{--theme:var(--ai);--theme-b:var(--ai-b)}
+body.quote{--theme:#f5b94d;--theme-b:#ffd98a}
+body.poetry{--theme:#e4572e;--theme-b:#f2a65a}
 *{box-sizing:border-box}
 html{scrollbar-color:#2a3d5c #0a0f18}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0a0f18}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#1e4d42,#24406e);border-radius:6px}::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--accent),var(--ai))}
@@ -66,3 +68,19 @@ a{color:var(--theme-b)}
 noscript .card{opacity:1;transform:none}
 @media(max-width:600px){.wrap{padding:16px 13px 44px}.card{padding:17px 18px}.card h2{font-size:18px}.day-head{padding-top:22px}.channel{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.card{opacity:1;transform:none}}
+
+/* 名言/诗词日页面 */
+.quote-day,.poetry-day{padding:38px 40px;text-align:left}
+.qmark-day{font-family:Georgia,serif;font-size:110px;line-height:.6;color:var(--theme);opacity:.35;margin-bottom:6px}
+.qen-day{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(22px,3.6vw,32px);line-height:1.55;color:#f3e9d2;margin:10px 0}
+.qzh-day{font-size:clamp(20px,3.2vw,28px);font-weight:700;line-height:1.65;color:#eaf1fb;margin:22px 0 10px;padding-top:20px;border-top:2px solid var(--theme);max-width:640px}
+.qauthor-day{color:var(--theme-b);font-weight:700;font-size:17px;margin:18px 0 0}
+.qauthor-day .author-en{color:var(--muted);font-weight:500;font-family:Georgia,serif}
+.qnote-day,.pnote-day{color:var(--muted);font-size:14px;margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+.poetry-day{text-align:center;position:relative}
+.seal-day{position:absolute;top:26px;right:30px;width:52px;height:52px;border-radius:10px;background:#c0392b;color:#fdf3e3;font-family:"KaiTi","STKaiti","楷体",serif;font-weight:700;font-size:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px -4px rgba(192,57,43,.7)}
+.ptitle-day{font-family:"KaiTi","STKaiti","楷体","PingFang SC",serif;font-size:clamp(26px,4.4vw,38px);color:#f5ead6;margin:6px 0 8px}
+.pauthor-day{color:var(--theme-b);font-family:"KaiTi","STKaiti","楷体",serif;font-weight:700;font-size:18px;margin:0 0 26px}
+.pcontent-day{font-family:"KaiTi","STKaiti","楷体","PingFang SC",serif;font-size:clamp(19px,3vw,25px);line-height:2.05;color:#eef2f7;margin:0}
+.pnote-day{text-align:left}
+@media(max-width:600px){.quote-day,.poetry-day{padding:28px 22px}.seal-day{top:18px;right:18px;width:44px;height:44px;font-size:27px}}
