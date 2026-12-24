@@ -56,14 +56,22 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"
 .qauthor span{color:var(--muted);font-weight:600}
 .qnote{position:relative;color:var(--muted);font-size:13px;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
 /* 每日诗词卡片 */
-.pcard{padding:24px 30px 22px;overflow:hidden;cursor:pointer}
-.pcard .pmark{position:absolute;top:6px;right:16px;font-size:64px;line-height:1;font-family:"KaiTi","STKaiti","楷体",serif;color:var(--theme);opacity:.18;pointer-events:none}
-.ptitle{position:relative;font-size:23px;line-height:1.4;font-weight:800;color:var(--text);margin:10px 0 4px;font-family:"KaiTi","STKaiti","楷体","PingFang SC",serif;letter-spacing:.03em}
-.pauthor{position:relative;color:var(--theme-b);font-size:14px;font-weight:700;letter-spacing:.06em;margin:0 0 10px}
-.ppreview{position:relative;color:#c6d3e4;font-size:16px;line-height:1.9;margin:0;font-family:"KaiTi","STKaiti","楷体","PingFang SC",serif;white-space:pre-line}
-.pnote{position:relative;color:var(--muted);font-size:13px;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
+.pcard{padding:26px 34px 24px;overflow:hidden;cursor:pointer;text-align:center;background:radial-gradient(560px 300px at 88% -20%,rgba(228,87,46,.14),transparent 60%),repeating-radial-gradient(circle at 50% -80px,transparent 0 42px,rgba(242,166,90,.04) 42px 43px),var(--glass)}
+.pcard::after{content:"";position:absolute;inset:9px;border:1px solid rgba(242,166,90,.22);border-radius:12px;pointer-events:none}
+.pcard .meta{text-align:left;position:relative;z-index:1}
+.pcard .pmark{position:absolute;top:16px;right:24px;width:44px;height:44px;border-radius:8px;background:linear-gradient(145deg,#d64533,#a93226);color:#fdf3e3;font-size:27px;line-height:44px;text-align:center;font-family:"KaiTi","STKaiti","楷体",serif;font-weight:700;transform:rotate(3deg);box-shadow:0 6px 16px -4px rgba(192,57,43,.65),inset 0 0 0 2px rgba(253,243,227,.35);pointer-events:none}
+.ptitle{position:relative;font-size:25px;line-height:1.4;font-weight:700;color:#f7ecd4;margin:14px 0 10px;font-family:"KaiTi","STKaiti","楷体","FangSong","仿宋","PingFang SC",serif;letter-spacing:.14em;text-indent:.14em}
+.pauthor{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;color:#e8d9b8;font-size:15px;font-family:"KaiTi","STKaiti","楷体",serif;letter-spacing:.22em;text-indent:.22em;margin:0 0 18px}
+.pauthor::before,.pauthor::after{content:"";width:min(64px,14vw);height:1px;background:linear-gradient(90deg,transparent,rgba(242,166,90,.6))}
+.pauthor::after{background:linear-gradient(90deg,rgba(242,166,90,.6),transparent)}
+.pdynasty{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 4px;border-radius:5px;background:rgba(192,57,43,.92);color:#fdf3e3;font-size:14px;letter-spacing:0;text-indent:0;box-shadow:inset 0 0 0 1px rgba(253,243,227,.4)}
+.ppreview{position:relative;color:#f2ecdd;font-size:18px;line-height:2.05;margin:0;font-family:"KaiTi","STKaiti","楷体","FangSong","仿宋","PingFang SC",serif}
+.ppreview .pline{display:block;letter-spacing:.16em;text-indent:.16em}
+.ppreview .pellipsis{display:block;color:var(--poetry-b);letter-spacing:.5em;text-indent:.5em;line-height:1.4}
+.pnote{position:relative;color:var(--muted);font-size:13px;line-height:1.85;max-width:600px;margin:18px auto 0;padding-top:13px;border-top:1px solid rgba(242,166,90,.25)}
+.pnote b{color:#fdf3e3;background:rgba(192,57,43,.88);border-radius:4px;padding:0 7px 1px;font-size:12px;letter-spacing:.3em;text-indent:.3em;margin-right:8px;font-weight:700}
 .pcard .daylink{position:relative;z-index:2;color:var(--theme-b);font-size:12px;text-decoration:none;margin-left:10px}.daylink:hover{text-decoration:underline}
-.qhint{right:18px;bottom:14px}
+.pcard .qhint{right:22px;bottom:16px}
 .pcard:hover .qhint,.pcard:focus-visible .qhint{opacity:1;color:var(--poetry-b)}
 .pcard:focus-visible{outline:2px solid var(--poetry);outline-offset:3px}
 .pmodal canvas{box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(228,87,46,.4),0 12px 50px -8px rgba(228,87,46,.5)}
@@ -110,7 +118,7 @@ noscript .card{opacity:1;transform:none}
 .qbtn:hover{transform:translateY(-2px);border-color:var(--quote)}
 .qbtn.primary{color:#3a2403;border-color:transparent;background:linear-gradient(135deg,var(--quote),var(--quote-b));box-shadow:0 8px 28px rgba(245,185,77,.45)}
 @media(max-width:820px){.layout{flex-direction:column;gap:14px}.tabs{position:static;flex:none;width:100%;flex-direction:row;padding:6px;border-radius:18px}.tabs .side-title{display:none}.tab{flex:1;justify-content:center;padding:12px 4px;font-size:15px;gap:7px}.tab small{display:none}.tab:hover,.tab.on{transform:none}.content{width:100%}}
-@media(max-width:600px){.hero{padding:12px 16px;gap:10px}.hero h1{font-size:20px}.hero .kicker{display:none}.tab{font-size:13px;padding:11px 2px;gap:4px}.tab .ico{font-size:16px}.pcard{padding:20px 20px 18px}.ptitle{font-size:20px}.ppreview{font-size:15px}.qcard{padding:20px 20px 18px}.qzh{font-size:20px}.qen{font-size:15px}.stat{padding:4px 11px}.stat b{font-size:14px}.card{padding:16px 17px}}
+@media(max-width:600px){.hero{padding:12px 16px;gap:10px}.hero h1{font-size:20px}.hero .kicker{display:none}.tab{font-size:13px;padding:11px 2px;gap:4px}.tab .ico{font-size:16px}.pcard{padding:22px 20px 20px}.ptitle{font-size:21px}.ppreview{font-size:16px;line-height:1.95}.pcard .pmark{width:38px;height:38px;line-height:38px;font-size:23px;top:14px;right:18px}.qcard{padding:20px 20px 18px}.qzh{font-size:20px}.qen{font-size:15px}.stat{padding:4px 11px}.stat b{font-size:14px}.card{padding:16px 17px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.card{opacity:1;transform:none}}
 </style></head>
 <body data-tab="storage"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="grid-overlay" aria-hidden="true"></div><main class="wrap">
@@ -5204,6 +5212,20 @@ makeQuotePager(QUOTE_ENTRIES,'quote-list');
   });
 })();
 
+/* 诗词分行：短诗/词按句拆行，超长诗保留原行；null=联/阕间空行 */
+function verseLines(content){
+  const raw=String(content).split('\n').map(l=>l.trim()).filter(Boolean);
+  const groups=raw.map(l=>l.split(/(?<=[，。；！？])/).filter(x=>x.trim()));
+  const clauses=groups.flat();
+  if(clauses.length<=24&&clauses.length&&Math.max(...clauses.map(c=>c.length))<=11){
+    const lines=[];
+    groups.forEach((g,gi)=>{if(gi)lines.push(null);lines.push(...g);});
+    return lines;
+  }
+  const lines=[];
+  raw.forEach((l,i)=>{if(i&&i%4===0)lines.push(null);lines.push(l);});
+  return lines;
+}
 function makePoetryPager(entries,listId){
   let shown=0,cur='';
   const list=document.getElementById(listId);
@@ -5215,13 +5237,15 @@ function makePoetryPager(entries,listId){
     entries.slice(shown,shown+PAGE).forEach((e,j)=>{
       const i=shown+j,mon=e.date.slice(0,7);
       if(mon!==cur){cur=mon;html+='<h2 class="month">'+mon.replace('-',' 年 ')+' 月</h2>';}
-      const preview=e.content.split('\n').slice(0,2).join('\n');
+      const lines=verseLines(e.content).filter(Boolean);
+      const preview=lines.slice(0,4).map(l=>'<span class="pline">'+esc(l)+'</span>').join('')
+        +(lines.length>4?'<span class="pellipsis">……</span>':'');
       html+='<article class="card pcard" data-pi="'+i+'" tabindex="0" role="button" aria-label="点击生成诗词卡片图片" title="点击生成卡片图片" style="transition-delay:'+Math.min(j,8)*45+'ms"><div class="pmark" aria-hidden="true">詩</div>'
         +'<p class="meta">'+e.date+' '+weekday(e.date)+(i===0?'<span class="badge">今日诗词</span>':'')+'</p>'
         +'<h2 class="ptitle">'+esc(e.title)+'</h2>'
-        +'<p class="pauthor">'+esc(e.dynasty)+' · '+esc(e.author)+'</p>'
-        +'<p class="ppreview">'+esc(preview)+(e.content.split('\n').length>2?' ……':'')+'</p>'
-        +(e.note?'<p class="pnote">'+esc(e.note)+'</p>':'')+'<span class="qhint">🖼 点击生成卡片图</span> <a class="daylink" href="poetry/'+e.date.slice(0,7)+'/'+e.date+'.html">打开日页面 ↗</a></article>';
+        +'<p class="pauthor"><span class="pdynasty">'+esc(e.dynasty)+'</span>'+esc(e.author)+'</p>'
+        +'<p class="ppreview">'+preview+'</p>'
+        +(e.note?'<p class="pnote"><b>赏析</b>'+esc(e.note)+'</p>':'')+'<span class="qhint">🖼 点击生成卡片图</span> <a class="daylink" href="poetry/'+e.date.slice(0,7)+'/'+e.date+'.html">打开日页面 ↗</a></article>';
     });
     shown=Math.min(shown+PAGE,entries.length);
     const before=list.children.length;
@@ -5248,59 +5272,111 @@ makePoetryPager(POETRY_ENTRIES,'poetry-list');
     if(line)lines.push(line);return lines;
   }
   function draw(e){
-    const W=1080,H=1350,PAD=110,maxW=W-PAD*2;
+    const W=1080,H=1350,PAD=118,maxW=W-PAD*2;
     const g=ctx.createLinearGradient(0,0,W,H);
-    g.addColorStop(0,'#141a24');g.addColorStop(.55,'#10151d');g.addColorStop(1,'#221310');
+    g.addColorStop(0,'#171c26');g.addColorStop(.55,'#11151d');g.addColorStop(1,'#251410');
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    let rg=ctx.createRadialGradient(W*.9,H*.05,0,W*.9,H*.05,640);
+    let rg=ctx.createRadialGradient(W*.9,H*.04,0,W*.9,H*.04,660);
     rg.addColorStop(0,'rgba(228,87,46,.30)');rg.addColorStop(1,'rgba(228,87,46,0)');
     ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
-    rg=ctx.createRadialGradient(W*.05,H*.95,0,W*.05,H*.95,560);
-    rg.addColorStop(0,'rgba(70,110,140,.28)');rg.addColorStop(1,'rgba(70,110,140,0)');
+    rg=ctx.createRadialGradient(W*.04,H*.96,0,W*.04,H*.96,580);
+    rg.addColorStop(0,'rgba(80,115,145,.26)');rg.addColorStop(1,'rgba(80,115,145,0)');
     ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle='rgba(228,87,46,.55)';ctx.lineWidth=2;
-    ctx.beginPath();ctx.roundRect(36,36,W-72,H-72,36);ctx.stroke();
-    ctx.strokeStyle='rgba(255,255,255,.08)';
-    ctx.beginPath();ctx.roundRect(52,52,W-104,H-104,28);ctx.stroke();
+    /* 淡纹：同心弧线 */
+    ctx.strokeStyle='rgba(242,166,90,.05)';ctx.lineWidth=1;
+    for(let r=120;r<980;r+=92){ctx.beginPath();ctx.arc(W/2,-160,r,0,Math.PI*2);ctx.stroke();}
+    /* 双层边框 + 回纹角 */
+    ctx.strokeStyle='rgba(242,166,90,.55)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.roundRect(34,34,W-68,H-68,34);ctx.stroke();
+    ctx.strokeStyle='rgba(242,166,90,.22)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.roundRect(50,50,W-100,H-100,26);ctx.stroke();
+    ctx.strokeStyle='rgba(242,166,90,.9)';ctx.lineWidth=4;ctx.lineCap='square';
+    const cl=54,ci=34;
+    [[ci,ci,1,1],[W-ci,ci,-1,1],[ci,H-ci,1,-1],[W-ci,H-ci,-1,-1]].forEach(([x,y,dx,dy])=>{
+      ctx.beginPath();ctx.moveTo(x+dx*cl,y);ctx.lineTo(x,y);ctx.lineTo(x,y+dy*cl);ctx.stroke();});
     ctx.textAlign='center';ctx.textBaseline='alphabetic';
-    ctx.fillStyle='#f2a65a';ctx.font='700 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('📜 每日诗词  DAILY POETRY',W/2,132);
-    ctx.fillStyle='rgba(234,241,251,.55)';ctx.font='500 28px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText(e.date+' '+weekday(e.date),W/2,180);
+    try{ctx.letterSpacing='6px';}catch(_){}
+    ctx.fillStyle='#f2a65a';ctx.font='700 29px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('每日诗词 · DAILY POETRY',W/2,112);
+    try{ctx.letterSpacing='2px';}catch(_){}
+    ctx.fillStyle='rgba(234,241,251,.55)';ctx.font='500 27px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(e.date+' '+weekday(e.date),W/2,154);
     /* 标题（长标题自适应） */
-    let tSize=64;ctx.font='700 '+tSize+'px '+KAI;
-    while(ctx.measureText(e.title).width>maxW&&tSize>30){tSize-=4;ctx.font='700 '+tSize+'px '+KAI;}
-    ctx.fillStyle='#f5ead6';
-    ctx.fillText(e.title,W/2,180+40+tSize);
-    const authorY=180+40+tSize+58;
-    ctx.fillStyle='#f2a65a';ctx.font='700 36px '+KAI;
-    ctx.fillText(e.dynasty+' · '+e.author,W/2,authorY);
-    /* 印章 */
-    const seal=64,sx=W-PAD-seal,sy=authorY-46;
-    ctx.fillStyle='#c0392b';
-    ctx.beginPath();ctx.roundRect(sx,sy,seal,seal,10);ctx.fill();
-    ctx.fillStyle='#fdf3e3';ctx.font='700 40px '+KAI;
-    ctx.fillText('詩',sx+seal/2,sy+46);
-    /* 正文自适应字号 */
-    const top=authorY+70,bottom=H-300;
-    const rawLines=e.content.split('\n');
-    let size=48,lines,lh,total;
-    for(let k=0;k<20;k++){
+    let tSize=62;ctx.font='700 '+tSize+'px '+KAI;
+    while(ctx.measureText(e.title).width+tSize*.14*e.title.length>maxW&&tSize>30){tSize-=4;ctx.font='700 '+tSize+'px '+KAI;}
+    try{ctx.letterSpacing=Math.round(tSize*.14)+'px';}catch(_){}
+    ctx.fillStyle='#f7ecd4';
+    ctx.fillText(e.title,W/2,154+38+tSize);
+    const authorY=154+38+tSize+58;
+    /* 朝代印章小方块 + 作者，两侧饰线 */
+    try{ctx.letterSpacing='8px';}catch(_){}
+    ctx.font='700 37px '+KAI;
+    const authorTxt=e.author,aw=ctx.measureText(authorTxt).width+8*authorTxt.length;
+    const chip=42,gap=16,totalW=chip+gap+aw;
+    const ax=W/2-totalW/2;
+    ctx.strokeStyle='rgba(242,166,90,.55)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(PAD,authorY-13);ctx.lineTo(ax-34,authorY-13);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(ax+totalW+34,authorY-13);ctx.lineTo(W-PAD,authorY-13);ctx.stroke();
+    ctx.fillStyle='rgba(192,57,43,.95)';
+    ctx.beginPath();ctx.roundRect(ax,authorY-chip+8,chip,chip,7);ctx.fill();
+    ctx.strokeStyle='rgba(253,243,227,.4)';ctx.stroke();
+    try{ctx.letterSpacing='0px';}catch(_){}
+    ctx.fillStyle='#fdf3e3';ctx.font='700 27px '+KAI;
+    ctx.fillText(e.dynasty,ax+chip/2,authorY);
+    ctx.textAlign='left';ctx.fillStyle='#e8d9b8';ctx.font='700 37px '+KAI;
+    try{ctx.letterSpacing='8px';}catch(_){}
+    ctx.fillText(authorTxt,ax+chip+gap,authorY);
+    ctx.textAlign='center';
+    /* 右上印章 */
+    const seal=66,sx=W-PAD-seal+18,sy=authorY-58;
+    ctx.save();ctx.translate(sx+seal/2,sy+seal/2);ctx.rotate(.05);
+    const sg=ctx.createLinearGradient(-seal/2,-seal/2,seal/2,seal/2);
+    sg.addColorStop(0,'#d64533');sg.addColorStop(1,'#a93226');
+    ctx.fillStyle=sg;
+    ctx.beginPath();ctx.roundRect(-seal/2,-seal/2,seal,seal,10);ctx.fill();
+    ctx.strokeStyle='rgba(253,243,227,.4)';ctx.lineWidth=2;ctx.stroke();
+    try{ctx.letterSpacing='0px';}catch(_){}
+    ctx.fillStyle='#fdf3e3';ctx.font='700 42px '+KAI;
+    ctx.fillText('詩',0,15);ctx.restore();
+    /* 正文：按句分行居中，字号/行距自适应长短诗 */
+    const top=authorY+52,bottom=e.note?H-306:H-196;
+    const verse=verseLines(e.content);
+    let size=56,lines,lh,total;
+    for(let k=0;k<40;k++){
       ctx.font='500 '+size+'px '+KAI;
-      lines=[];for(const rl of rawLines)lines.push(...wrapLine(rl,maxW));
-      lh=size*1.85;total=lines.length*lh;
-      if(total<=bottom-top)break;
-      size-=3;
+      lines=[];
+      for(const vl of verse){
+        if(vl===null){lines.push(null);continue;}
+        lines.push(...wrapLine(vl,maxW-size*.16*vl.length));
+      }
+      const _n=lines.filter(Boolean).length;lh=size*(_n<=8?2.0:_n<=14?1.85:_n<=18?1.62:1.54);
+      total=lines.reduce((a,l)=>a+(l===null?lh*.45:lh),0);
+      if(total<=bottom-top||size<=22)break;
+      size-=2;
     }
-    let y=top+(bottom-top-total)/2;
-    ctx.fillStyle='#eef2f7';ctx.font='500 '+size+'px '+KAI;
-    for(const l of lines){y+=lh;ctx.fillText(l,W/2,y-size*.3);}
+    let y=top+Math.max(0,(bottom-top-total)/2);
+    ctx.fillStyle='#f2ecdd';ctx.font='500 '+size+'px '+KAI;
+    try{ctx.letterSpacing=Math.round(size*.16)+'px';}catch(_){}
+    for(const l of lines){
+      if(l===null){y+=lh*.45;continue;}
+      y+=lh;ctx.fillText(l,W/2+size*.08,y-size*.32);
+    }
+    try{ctx.letterSpacing='0px';}catch(_){}
     /* 赏析 */
     if(e.note){
-      ctx.fillStyle='rgba(234,241,251,.62)';
-      ctx.font='400 29px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-      const nl=wrapLine(e.note,maxW-40).slice(0,2);
-      nl.forEach((l,i)=>ctx.fillText(l,W/2,H-238+i*42));
+      const ny=H-258;
+      ctx.strokeStyle='rgba(242,166,90,.35)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(PAD+60,ny);ctx.lineTo(W-PAD-60,ny);ctx.stroke();
+      ctx.fillStyle='rgba(192,57,43,.95)';
+      ctx.beginPath();ctx.roundRect(W/2-52,ny-17,104,34,6);ctx.fill();
+      try{ctx.letterSpacing='10px';}catch(_){}
+      ctx.fillStyle='#fdf3e3';ctx.font='700 22px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText('赏析',W/2+5,ny+8);
+      try{ctx.letterSpacing='1px';}catch(_){}
+      ctx.fillStyle='rgba(220,228,240,.72)';
+      ctx.font='400 28px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      wrapLine(e.note,maxW-30).slice(0,2).forEach((l,i)=>ctx.fillText(l,W/2,ny+58+i*42));
+      try{ctx.letterSpacing='0px';}catch(_){}
     }
     ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(PAD,H-128);ctx.lineTo(W-PAD,H-128);ctx.stroke();

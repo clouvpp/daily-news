@@ -70,17 +70,40 @@ noscript .card{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.card{opacity:1;transform:none}}
 
 /* 名言/诗词日页面 */
-.quote-day,.poetry-day{padding:38px 40px;text-align:left}
+.quote-day{padding:38px 40px;text-align:left}
 .qmark-day{font-family:Georgia,serif;font-size:110px;line-height:.6;color:var(--theme);opacity:.35;margin-bottom:6px}
 .qen-day{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(22px,3.6vw,32px);line-height:1.55;color:#f3e9d2;margin:10px 0}
 .qzh-day{font-size:clamp(20px,3.2vw,28px);font-weight:700;line-height:1.65;color:#eaf1fb;margin:22px 0 10px;padding-top:20px;border-top:2px solid var(--theme);max-width:640px}
 .qauthor-day{color:var(--theme-b);font-weight:700;font-size:17px;margin:18px 0 0}
 .qauthor-day .author-en{color:var(--muted);font-weight:500;font-family:Georgia,serif}
-.qnote-day,.pnote-day{color:var(--muted);font-size:14px;margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
-.poetry-day{text-align:center;position:relative}
-.seal-day{position:absolute;top:26px;right:30px;width:52px;height:52px;border-radius:10px;background:#c0392b;color:#fdf3e3;font-family:"KaiTi","STKaiti","楷体",serif;font-weight:700;font-size:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px -4px rgba(192,57,43,.7)}
-.ptitle-day{font-family:"KaiTi","STKaiti","楷体","PingFang SC",serif;font-size:clamp(26px,4.4vw,38px);color:#f5ead6;margin:6px 0 8px}
-.pauthor-day{color:var(--theme-b);font-family:"KaiTi","STKaiti","楷体",serif;font-weight:700;font-size:18px;margin:0 0 26px}
-.pcontent-day{font-family:"KaiTi","STKaiti","楷体","PingFang SC",serif;font-size:clamp(19px,3vw,25px);line-height:2.05;color:#eef2f7;margin:0}
-.pnote-day{text-align:left}
-@media(max-width:600px){.quote-day,.poetry-day{padding:28px 22px}.seal-day{top:18px;right:18px;width:44px;height:44px;font-size:27px}}
+.qnote-day{color:var(--muted);font-size:14px;margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+@media(max-width:600px){.quote-day{padding:28px 22px}}
+/* poetry-v2:start 每日诗词排版（build_channels.py 生成，勿手改此块） */
+.poetry-day{padding:16px;text-align:center;position:relative;background:radial-gradient(700px 420px at 85% -10%,rgba(228,87,46,.16),transparent 60%),radial-gradient(560px 380px at 0 110%,rgba(242,166,90,.10),transparent 60%),var(--glass)}
+.pframe{position:relative;padding:46px 42px 38px;border:1px solid rgba(242,166,90,.38);border-radius:10px;background:repeating-radial-gradient(circle at 50% -60px,transparent 0 46px,rgba(242,166,90,.045) 46px 47px),linear-gradient(180deg,rgba(255,244,220,.035),transparent 40%)}
+.pframe::before{content:"";position:absolute;inset:7px;border:1px solid rgba(242,166,90,.20);border-radius:6px;pointer-events:none}
+.pcorner{position:absolute;width:26px;height:26px;border:2px solid var(--theme);opacity:.85;pointer-events:none}
+.pcorner.tl{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.pcorner.tr{top:-2px;right:-2px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.pcorner.bl{bottom:-2px;left:-2px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.pcorner.br{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.seal-day{position:absolute;top:30px;right:34px;width:52px;height:52px;border-radius:9px;background:linear-gradient(145deg,#d64533,#a93226);color:#fdf3e3;font-family:"KaiTi","STKaiti","楷体",serif;font-weight:700;font-size:32px;display:flex;align-items:center;justify-content:center;transform:rotate(3deg);box-shadow:0 6px 18px -4px rgba(192,57,43,.7),inset 0 0 0 2px rgba(253,243,227,.35)}
+.pkicker-day{color:var(--theme-b);font-size:12px;font-weight:700;letter-spacing:.42em;text-indent:.42em;margin:0 0 14px;opacity:.9}
+.ptitle-day{font-family:"KaiTi","STKaiti","楷体","FangSong","仿宋","PingFang SC",serif;font-size:clamp(28px,4.6vw,40px);font-weight:700;letter-spacing:.14em;text-indent:.14em;color:#f7ecd4;margin:0 0 14px;line-height:1.35}
+.pauthor-day{display:flex;align-items:center;justify-content:center;gap:12px;color:#e8d9b8;font-family:"KaiTi","STKaiti","楷体",serif;font-size:19px;letter-spacing:.22em;text-indent:.22em;margin:0 0 34px}
+.pauthor-day::before,.pauthor-day::after{content:"";width:min(88px,18vw);height:1px;background:linear-gradient(90deg,transparent,rgba(242,166,90,.65))}
+.pauthor-day::after{background:linear-gradient(90deg,rgba(242,166,90,.65),transparent)}
+.pdynasty{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 5px;border-radius:6px;background:rgba(192,57,43,.9);color:#fdf3e3;font-size:16px;letter-spacing:0;text-indent:0;box-shadow:inset 0 0 0 1px rgba(253,243,227,.4)}
+.pverse-day{font-family:"KaiTi","STKaiti","楷体","FangSong","仿宋","PingFang SC",serif;color:#f2ecdd}
+.pline{display:block;letter-spacing:.16em;text-indent:.16em}
+.pline-gap{display:block;height:.85em}
+.p-short .pverse-day{font-size:clamp(25px,3.8vw,31px);line-height:2.15}
+.p-mid .pverse-day{font-size:clamp(22px,3.2vw,27px);line-height:2.05}
+.p-long .pverse-day{font-size:clamp(20px,2.8vw,24px);line-height:1.98}
+.p-xl .pverse-day{font-size:clamp(18px,2.5vw,22px);line-height:1.92}
+@media(min-width:760px){.p-xl .pverse-day{columns:2;column-gap:64px;column-rule:1px solid rgba(242,166,90,.22);max-width:880px;margin:0 auto}.p-xl .pline,.p-xl .pline-gap{break-inside:avoid}}
+.pnote-day{max-width:640px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(242,166,90,.28);text-align:center}
+.pnote-tag{display:inline-block;color:#fdf3e3;background:rgba(192,57,43,.88);border-radius:5px;padding:1px 10px;font-size:13px;font-weight:700;letter-spacing:.34em;text-indent:.34em;margin-bottom:10px}
+.pnote-day p{color:#b9c4d4;font-size:14.5px;line-height:1.9;margin:0}
+@media(max-width:600px){.poetry-day{padding:10px}.pframe{padding:36px 18px 30px}.seal-day{top:20px;right:20px;width:42px;height:42px;font-size:26px}.pauthor-day{margin-bottom:26px;font-size:17px}}
+/* poetry-v2:end */
