@@ -70,10 +70,10 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"
 .ppreview .pellipsis{display:block;color:var(--poetry-b);letter-spacing:.5em;text-indent:.5em;line-height:1.4}
 .pnote{position:relative;color:var(--muted);font-size:13px;line-height:1.85;max-width:600px;margin:18px auto 0;padding-top:13px;border-top:1px solid rgba(242,166,90,.25)}
 .pnote b{color:#fdf3e3;background:rgba(192,57,43,.88);border-radius:4px;padding:0 7px 1px;font-size:12px;letter-spacing:.3em;text-indent:.3em;margin-right:8px;font-weight:700}
-.daylink{position:absolute;left:18px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:4px;color:var(--theme-b);font-size:12px;font-weight:600;letter-spacing:.04em;text-decoration:none;padding:4px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);backdrop-filter:blur(6px);transition:all .25s}
+.daylink{position:absolute;right:18px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:4px;color:var(--theme-b);font-size:12px;font-weight:600;letter-spacing:.04em;text-decoration:none;padding:4px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);backdrop-filter:blur(6px);transition:all .25s}
 .daylink:hover{color:#0b1017;background:linear-gradient(90deg,var(--theme),var(--theme-b));border-color:transparent;box-shadow:0 4px 18px -4px var(--theme);transform:translateY(-1px)}
 .qcard,.pcard{padding-bottom:58px}
-.pcard .qhint{right:22px;bottom:16px}
+.pcard .qhint{left:22px;bottom:16px}
 .pcard:hover .qhint,.pcard:focus-visible .qhint{opacity:1;color:var(--poetry-b)}
 .pcard:focus-visible{outline:2px solid var(--poetry);outline-offset:3px}
 .pmodal canvas{box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(228,87,46,.4),0 12px 50px -8px rgba(228,87,46,.5)}
@@ -108,7 +108,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px}
 noscript .card{opacity:1;transform:none}
 /* 名言卡片可点击 + 卡片图弹窗 */
 .qcard{cursor:pointer}
-.qhint{position:absolute;right:18px;bottom:14px;color:var(--muted);font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none}
+.qhint{position:absolute;left:18px;bottom:16px;color:var(--muted);font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none}
 .qcard:hover .qhint,.qcard:focus-visible .qhint{opacity:1;color:var(--quote-b)}
 .qcard:focus-visible{outline:2px solid var(--quote);outline-offset:3px}
 .qmodal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,7,12,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
