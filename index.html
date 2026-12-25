@@ -5121,7 +5121,7 @@ function makeQuotePager(entries,listId){
         +'<p class="meta">'+e.date+' '+weekday(e.date)+(i===0?'<span class="badge">今日名言</span>':'')+'</p>'
         +'<p class="qen">'+esc(e.en)+'</p><p class="qzh">'+esc(e.zh)+'</p>'
         +'<p class="qauthor">—— '+esc(e.author)+(e.author_en?' <span>'+esc(e.author_en)+'</span>':'')+'</p>'
-        +(e.note?'<p class="qnote">'+esc(e.note)+'</p>':'')+'<span class="qhint">🖼 点击生成卡片图</span> <a class="daylink" href="quote/'+e.date.slice(0,7)+'/'+e.date+'.html">打开日页面 ↗</a></article>';
+        +(e.note?'<p class="qnote">'+esc(e.note)+'</p>':'')+'<span class="qhint">🖼 点击生成卡片图</span> <a class="daylink" href="quote/'+e.date.slice(0,7)+'/'+e.date+'.html">打开 ↗</a></article>';
     });
     shown=Math.min(shown+PAGE,entries.length);
     const before=list.children.length;
@@ -5262,7 +5262,7 @@ function makePoetryPager(entries,listId){
         +'<h2 class="ptitle">'+esc(e.title)+'</h2>'
         +'<p class="pauthor"><span class="pdynasty">'+esc(e.dynasty)+'</span>'+esc(e.author)+'</p>'
         +'<p class="ppreview">'+preview+'</p>'
-        +(e.note?'<p class="pnote"><b>赏析</b>'+esc(e.note)+'</p>':'')+'<span class="qhint">🖼 点击生成卡片图</span> <a class="daylink" href="poetry/'+e.date.slice(0,7)+'/'+e.date+'.html">打开日页面 ↗</a></article>';
+        +(e.note?'<p class="pnote"><b>赏析</b>'+esc(e.note)+'</p>':'')+'<span class="qhint">🖼 点击生成卡片图</span> <a class="daylink" href="poetry/'+e.date.slice(0,7)+'/'+e.date+'.html">打开 ↗</a></article>';
     });
     shown=Math.min(shown+PAGE,entries.length);
     const before=list.children.length;
