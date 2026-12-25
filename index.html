@@ -108,7 +108,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px}
 noscript .card{opacity:1;transform:none}
 /* 名言卡片可点击 + 卡片图弹窗 */
 .qcard{cursor:pointer}
-.qhint{position:absolute;left:18px;bottom:16px;color:var(--muted);font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none}
+.qhint{display:none;position:absolute;left:18px;bottom:16px;color:var(--muted);font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none}
 .qcard:hover .qhint,.qcard:focus-visible .qhint{opacity:1;color:var(--quote-b)}
 .qcard:focus-visible{outline:2px solid var(--quote);outline-offset:3px}
 .qmodal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,7,12,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
