@@ -102,8 +102,8 @@ noscript .card{opacity:1;transform:none}
 .p-long .pverse-day{font-size:clamp(20px,2.8vw,24px);line-height:1.98}
 .p-xl .pverse-day{font-size:clamp(18px,2.5vw,22px);line-height:1.92}
 @media(min-width:760px){.p-xl .pverse-day{columns:2;column-gap:64px;column-rule:1px solid rgba(242,166,90,.22);max-width:880px;margin:0 auto}.p-xl .pline,.p-xl .pline-gap{break-inside:avoid}}
-.pnote-day{max-width:640px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(242,166,90,.28);text-align:center}
+.pnote-day{max-width:680px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(242,166,90,.28);text-align:center}
 .pnote-tag{display:inline-block;color:#fdf3e3;background:rgba(192,57,43,.88);border-radius:5px;padding:1px 10px;font-size:13px;font-weight:700;letter-spacing:.34em;text-indent:.34em;margin-bottom:10px}
-.pnote-day p{color:#b9c4d4;font-size:14.5px;line-height:1.9;margin:0}
+.pnote-day p{color:#b9c4d4;font-size:15px;line-height:2.05;margin:0;text-align:justify;text-indent:2em}
 @media(max-width:600px){.poetry-day{padding:10px}.pframe{padding:36px 18px 30px}.seal-day{top:20px;right:20px;width:42px;height:42px;font-size:26px}.pauthor-day{margin-bottom:26px;font-size:17px}}
 /* poetry-v2:end */
